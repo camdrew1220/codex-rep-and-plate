@@ -1,5 +1,5 @@
-import { VERSION } from './db.js'
-import { validDay } from './dates.js'
+import { VERSION, state, save } from './db.js'
+import { validDay, today } from './dates.js'
 
 const number = n => Number.isFinite(n) && n >= 0
 const positive = n => number(n) && n > 0
@@ -35,4 +35,17 @@ export function parseBackup(raw) {
     }
   } catch { /* Reject malformed and incomplete files before touching storage. */ }
   throw Error('Invalid or unsupported Rep & Plate Codex backup. Your data is unchanged.')
+}
+
+export async function exportBackup() {
+  const copy = {...state,lastBackup:today()}
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(copy)],{type:'application/json'}))
+  a.download = 'rep-plate-codex-' + today() + '.json'
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  state.lastBackup = copy.lastBackup
+  await save()
 }

@@ -67,3 +67,5 @@ body:has(dialog[open]) {overflow:hidden}
 @media(min-width:620px){dialog {margin:auto; border-radius:24px}}
 @media(max-width:360px){main{padding-inline:10px}.card{padding:14px}h1{font-size:27px}.grid3{gap:6px}button{padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){* {transition:none!important; animation:none!important}}
+#toast:has(button) {padding:0 6px 0 16px}
+#toast button {background:none; color:inherit; text-decoration:underline; pointer-events:auto; margin-left:6px}

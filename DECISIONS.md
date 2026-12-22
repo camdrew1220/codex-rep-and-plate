@@ -19,3 +19,6 @@
 - A single training draft survives reloads as sets are logged. Finish includes any valid, typed sets and skips untouched exercises. Start the rest timer from a tap to unlock Web Audio. Use a wall-clock deadline to account for suspended tabs.
 - Combine the four independent feature branches into one Phase 2 release so the deployed router, cross-tab actions and offline asset list all change together.
 - Explicitly commit the IndexedDB transaction once its revision check and final write are queued. This reduces the window for a fast reload to abort an automatic commit. The updater waits for pending saves before reloading.
+
+## Release checks
+- After a three-day mobile walkthrough, keep the Add food sheet on Today so saving immediately shows the new rings. Offer Undo after a water tap and export directly from the overdue reminder. Label an unfinished workout from an earlier day with its actual date.

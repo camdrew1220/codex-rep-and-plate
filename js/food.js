@@ -105,6 +105,11 @@ function historyView(root,ctx) {
   render()
 }
 
+// Let the dashboard reuse the same editor without leaving the selected day.
+export function quickFood(date, done) {
+  editor({date,type:mealAt(new Date().getHours())},done)
+}
+
 function editor(entry, done) {
   const title = entry.id ? 'Edit entry' : entry.type === 'snack' ? 'Add snack' : 'Add meal'
   const d = modal(title,`<form class="stack" autocomplete="off">
