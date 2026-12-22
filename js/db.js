@@ -43,6 +43,7 @@ export function save(next = state) {
     read.onsuccess = () => {
       if ((read.result?.revision ?? 0) !== revision) return tx.abort()
       store.put({data, revision: revision + 1}, 'current')
+      tx.commit?.()
     }
     tx.oncomplete = () => { revision++; resolve() }
     tx.onabort = () => reject(tx.error ?? Error('Changed in another window.'))
@@ -50,3 +51,5 @@ export function save(next = state) {
   pending.catch(() => window.dispatchEvent(new Event('storageerror')))
   return pending
 }
+
+export const whenSaved = () => pending
