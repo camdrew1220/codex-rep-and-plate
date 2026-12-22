@@ -145,6 +145,7 @@ export function dashboard(root, ctx) {
   root.querySelector('#custom-water').onclick = () => editWater(ctx)
   root.querySelector('#log-sleep').onclick = () => editLog(ctx,'sleep',current?'Last night’s sleep':'Sleep · '+formatDate(day),'Hours slept','hours',sleep,'min="0" max="24" step="0.5"')
   root.querySelector('#log-weight').onclick = () => editLog(ctx,'weights','Weigh in · '+formatDate(day),'Body weight (lb)','lb',weight,'min="0.1" step="any"')
+  if (ctx.action === 'weigh') root.querySelector('#log-weight').click()
   const backup = root.querySelector('#backup')
   if (backup) backup.onclick = () => ctx.go('Settings')
 }

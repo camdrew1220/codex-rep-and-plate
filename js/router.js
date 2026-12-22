@@ -1,3 +1,4 @@
+import { food } from './food.js'
 import { dashboard } from './today.js'
 import { init } from './db.js'
 import { today } from './dates.js'
@@ -7,7 +8,7 @@ import { settings } from './settings.js'
 const page = document.querySelector('#page')
 const nav = document.querySelector('nav')
 const placeholder = (root, ctx) => { root.innerHTML = '<h1>' + ctx.tab + '</h1>' }
-const tabs = {Today:dashboard, Food:placeholder, Workouts:placeholder, Progress:placeholder, Settings:settings}
+const tabs = {Today:dashboard, Food:food, Workouts:placeholder, Progress:placeholder, Settings:settings}
 let current = today()
 const ctx = {
   tab:'Today', day:current, action:null,

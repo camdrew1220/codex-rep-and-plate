@@ -14,3 +14,4 @@
 - Compare the first and last measured weights within the trailing 28 days. Require two readings and avoid extrapolating missing days.
 - Quick-add water as separate entries so an accidental tap can be removed. If the bottle is 8 or 16 oz, share that shortcut. Show a backup reminder after 14 full days since journal creation or the last export.
 - Keep starter exercises and the five split templates in code with stable IDs. Save changes as overrides and completed sessions as snapshots. A custom session leaves the latest standard split intact. Use the Epley estimate for lifts above one rep, actual weight for singles. Compare bodyweight records by added load and reps.
+- Default the meal type from local time. Reuse the newest matching food by name but keep the selected meal type and date. Keep history filters when editing and allow tapping a date to open its log.
