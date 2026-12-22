@@ -1,15 +1,15 @@
+import { workouts } from './workouts.js'
 import { progress } from './progress.js'
 import { food } from './food.js'
 import { dashboard } from './today.js'
-import { init } from './db.js'
+import { init, whenSaved } from './db.js'
 import { today } from './dates.js'
 import { icon, toast } from './ui.js'
 import { settings } from './settings.js'
 
 const page = document.querySelector('#page')
 const nav = document.querySelector('nav')
-const placeholder = (root, ctx) => { root.innerHTML = '<h1>' + ctx.tab + '</h1>' }
-const tabs = {Today:dashboard, Food:food, Workouts:placeholder, Progress:progress, Settings:settings}
+const tabs = {Today:dashboard, Food:food, Workouts:workouts, Progress:progress, Settings:settings}
 let current = today()
 const ctx = {
   tab:'Today', day:current, action:null,
@@ -60,7 +60,7 @@ try {
 if ('serviceWorker' in navigator) {
   let controlled = !!navigator.serviceWorker.controller
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (controlled) location.reload()
+    if (controlled) whenSaved().then(() => location.reload())
     controlled = true
   })
   navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg => {
