@@ -85,7 +85,7 @@ function trainingCard(day, sessions) {
   const label = draft ? 'In progress' : sessions.length ? 'Completed' : rest ? 'Recovery' : 'Up next'
   const name = draft?.name ?? (sessions.length ? sessions.map(w=>w.name).join(' + ') : rest ? 'Rest day' : next.name)
   const action = draft ? 'Resume' : done ? 'View' : 'Start'
-  return `<button class="training-banner" data-training="${!draft && done ? '' : 'start'}">
+  return `<button class="training-banner" data-training="${!draft && done ? (rest ? '' : 'history') : 'start'}">
     <span><small>${icon(done && !draft?'check':'workouts',17)} ${label}</small><strong>${esc(name)}</strong></span>
     <span class="training-link">${action} ${icon('arrow',17)}</span>
   </button>`
@@ -105,6 +105,7 @@ export function dashboard(root, ctx) {
   const sleep = state.sleep.find(w => w.date === day)?.hours
   const weight = state.weights.find(w => w.date === day)?.lb
   const due = current && weighDue(state,day)
+  const portions = [...new Set([8,16,s.bottle])]
   const sessions = state.workouts.filter(w => w.date === day)
   const waterLeft = Math.max(0, s.water-values.water)
   const week = thisWeek(state.workouts,day)
@@ -114,7 +115,7 @@ export function dashboard(root, ctx) {
       <div class="grid3">${goals.map(g=>ring(g,values,last?.day===day ? last.values : null)).join('')}</div>
       <p>${left ? left+' to go' : 'Calorie and protein targets met!'}</p>
       <div class="row"><h3>${icon('water',18)} Water</h3><small>${waterLeft ? fmt(waterLeft)+' oz to go' : 'Target met!'}</small></div>
-      <div class="water-actions">${[8,16,s.bottle].map((oz,i)=>`<button data-oz="${oz}" ${i===2?'aria-label="Add bottle, '+oz+' oz"':''}>+${fmt(oz)} oz</button>`).join('')}
+      <div class="water-actions" style="--portions:${portions.length}">${portions.map(oz=>`<button data-oz="${oz}" ${oz===s.bottle?'aria-label="Add bottle, '+oz+' oz"':''}>+${fmt(oz)} oz</button>`).join('')}
         <button id="custom-water" aria-label="Custom water or edit">${icon('plus')}</button>
       </div>
     </section>
@@ -131,9 +132,9 @@ export function dashboard(root, ctx) {
     </div>
     <section class="card stack streaks">
       <div class="row"><h2>Streaks</h2><small>${week} workout${week===1?'':'s'} this week</small></div>
-      <div class="grid3">${goals.map(([key,label])=>`<div><strong style="color:var(--${key})">${icon(key,18)} ${counts[key]}</strong><small>${label} · days</small></div>`).join('')}</div>
+      <div class="grid3">${goals.map(([key,label])=>`<div><strong style="color:var(--${key})">${icon(key,18)} ${counts[key]} <span>day${counts[key]===1?'':'s'}</span></strong><small>${label}</small></div>`).join('')}</div>
     </section>
-    ${current && backupDue(state,day)?'<button id="backup">Over two weeks without a backup. Export now '+icon('right')+'</button>':''}`
+    ${current && backupDue(state,day)?'<button id="backup">Time for a backup · Open Settings '+icon('right')+'</button>':''}`
   last = {day,values}
   bindDay(root,day, d=>ctx.go('Today',d))
   root.querySelector('#add-food').onclick = () => ctx.go('Food',day,'meal')

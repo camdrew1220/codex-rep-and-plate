@@ -12,7 +12,7 @@
 .daily-goals p {text-align:center; font-weight:550; font-size:13px; margin:12px 0; padding-bottom:14px; border-bottom:1px solid var(--line)}
 .daily-goals h3 svg {color:var(--water); margin:-3px 2px 0 0}
 .daily-goals small {color:var(--muted)}
-.water-actions {display:grid; grid-template-columns:repeat(3,1fr) 45px; gap:7px; margin-top:10px}
+.water-actions {display:grid; grid-template-columns:repeat(var(--portions),1fr) 45px; gap:7px; margin-top:10px}
 .water-actions button {background:color-mix(in srgb,var(--water) 11%,var(--card)); color:color-mix(in srgb,var(--water) 80%,var(--ink)); font-size:14px; padding:6px 0}
 .training-banner {position:relative; isolation:isolate; overflow:hidden; border-radius:22px; background:linear-gradient(115deg,#4932bc,#7853ee); color:white; text-align:left; justify-content:space-between; padding:19px 20px}
 .training-banner:before {content:''; position:absolute; z-index:-1; width:260px; height:260px; border-radius:50%; right:0; top:-66px; transform:skewX(-28deg); background:repeating-radial-gradient(circle,transparent 0 10px,#ffffff21 11px 12px)}
@@ -27,3 +27,11 @@
 .daily-details .due {background:var(--tint); border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
 .streaks strong {display:flex; align-items:center; gap:6px; font-size:19px}
 .streaks .grid3>div+div {border-left:1px solid var(--line); padding-left:10px}
+.streaks strong span {font-size:12px; color:var(--muted); font-weight:500}
+@media (max-width:420px) {
+  main:has(.daily-goals) {gap:11px; padding-top:calc(16px + env(safe-area-inset-top))}
+  .daily-goals .grid3 {margin-top:9px}
+  .daily-goals p {margin:10px 0; padding-bottom:10px}
+  .training-banner {padding-block:17px}
+  .streaks {padding-block:14px; gap:10px}
+}

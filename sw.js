@@ -1,6 +1,7 @@
 const PREFIX = 'rep-plate-codex-shell-'
-const CACHE = PREFIX + '1'
+const CACHE = PREFIX + '2'
 const FILES = [
+  './css/today.css','./js/today.js','./js/habits.js','./js/weighin.js','./js/training.js',
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './icons/180.png', './icons/192.png', './icons/512.png',
   './js/router.js', './js/db.js', './js/dates.js', './js/ui.js',
