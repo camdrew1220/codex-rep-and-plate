@@ -89,3 +89,9 @@ Settings
 
 ## What "done" means
 Version 1 is done when I can open the GitHub Pages link on my iPhone, add R&P Codex to my home screen, open it offline, and in a normal day: log meals and snacks with autocomplete, add water and sleep, run a Push workout from its template with last-time numbers and the rest timer, see Pull suggested next, log a weigh-in, see Today's rings and streaks update, browse my history, see my progress charts, and export and re-import a backup, with no console errors and all tests passing.
+
+## Implementation notes
+- Run `node --test tests/` on Node 24. Add tests as `tests/*.test.js`. No install step. Serve the parent folder via a local HTTP server and open `/codex-rep-and-plate/`.
+- Regenerate PNG icons with `python tools/icons.py` (Pillow). Add all runtime files to FILES and bump CACHE in sw.js for each deployed release.
+- js/router.js calls each tab's renderer with (root, ctx). ctx.day is the selected local day. ctx.go('Food', day) switches tabs and ctx.refresh() redraws in place. Use js/ui.js for icons, date controls, escaping, modals and toast messages. Use shared styles in css/app.css.
+- Mutate the imported state in js/db.js and await save(). Keep js/backup.js validation in sync. Data arrays start empty. Store date strings with js/dates.js. Field names and exercise kinds are documented by the schema in js/backup.js. Never render user text as unescaped HTML.
