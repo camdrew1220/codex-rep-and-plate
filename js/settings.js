@@ -1,6 +1,6 @@
 import { state, save, fresh } from './db.js'
-import { formatDate, today } from './dates.js'
-import { parseBackup } from './backup.js'
+import { formatDate } from './dates.js'
+import { parseBackup, exportBackup } from './backup.js'
 import { suggest } from './targets.js'
 import { icon, modal, toast } from './ui.js'
 
@@ -52,14 +52,7 @@ export function settings(root, ctx) {
     }
   }
   root.querySelector('#export').onclick = async () => {
-    const copy = {...state,lastBackup:today()}
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(copy)],{type:'application/json'}))
-    a.download = 'rep-plate-codex-' + today() + '.json'
-    a.click()
-    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
-    state.lastBackup = copy.lastBackup
-    await save()
+    await exportBackup()
     ctx.refresh()
     toast('Backup created')
   }

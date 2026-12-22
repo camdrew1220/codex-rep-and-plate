@@ -46,10 +46,22 @@ export function modal(title, html) {
   return dialog
 }
 let timeout
-export function toast(message) {
+export function toast(message, undo) {
   const box = document.querySelector('#toast')
   box.textContent = message
+  if (undo) {
+    const button = document.createElement('button')
+    button.textContent = 'Undo'
+    button.onclick = () => {
+      button.disabled = true
+      undo()
+    }
+    box.append(button)
+  }
   box.classList.add('show')
   clearTimeout(timeout)
-  timeout = setTimeout(() => box.classList.remove('show'), 2700)
+  timeout = setTimeout(() => {
+    box.classList.remove('show')
+    box.querySelector('button')?.remove()
+  }, undo ? 4000 : 2700)
 }

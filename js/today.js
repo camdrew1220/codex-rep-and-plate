@@ -2,6 +2,8 @@ import { state, save } from './db.js'
 import { today, formatDate, addDays } from './dates.js'
 import { backupDue, setDaily, streaks, thisWeek, totals } from './habits.js'
 import { weighDue } from './weighin.js'
+import { quickFood } from './food.js'
+import { exportBackup } from './backup.js'
 import { nextTemplate } from './training.js'
 import { bindDay, dayHeader, icon, fmt, esc, modal, toast, uid } from './ui.js'
 
@@ -71,18 +73,26 @@ function editWater(ctx) {
   }
 }
 async function addWater(ctx,oz) {
-  state.water.push({id:uid(),date:ctx.day,oz})
+  const id = uid()
+  state.water.push({id,date:ctx.day,oz})
   await save()
+  if (ctx.tab !== 'Today') return
   ctx.refresh()
-  toast('+' + fmt(oz) + ' oz water')
+  toast('+' + fmt(oz) + ' oz water', async () => {
+    state.water = state.water.filter(w => w.id !== id)
+    await save()
+    if (ctx.tab === 'Today') ctx.refresh()
+    toast('Water entry removed')
+  })
 }
 
 function trainingCard(day, sessions) {
-  const draft = state.draft
+  const draft = state.draft?.date === day || day === today() ? state.draft : null
   const rest = state.restDays.includes(day)
   const done = sessions.length || rest
   const next = nextTemplate(state,day)
-  const label = draft ? 'In progress' : sessions.length ? 'Completed' : rest ? 'Recovery' : 'Up next'
+  const inProgress = draft && draft.date !== day ? 'Resume · ' + formatDate(draft.date) : 'In progress'
+  const label = draft ? inProgress : sessions.length ? 'Completed' : rest ? 'Recovery' : 'Up next'
   const name = draft?.name ?? (sessions.length ? sessions.map(w=>w.name).join(' + ') : rest ? 'Rest day' : next.name)
   const action = draft ? 'Resume' : done ? 'View' : 'Start'
   return `<button class="training-banner" data-training="${!draft && done ? (rest ? '' : 'history') : 'start'}">
@@ -134,10 +144,10 @@ export function dashboard(root, ctx) {
       <div class="row"><h2>Streaks</h2><small>${week} workout${week===1?'':'s'} this week</small></div>
       <div class="grid3">${goals.map(([key,label])=>`<div><strong style="color:var(--${key})">${icon(key,18)} ${counts[key]} <span>day${counts[key]===1?'':'s'}</span></strong><small>${label}</small></div>`).join('')}</div>
     </section>
-    ${current && backupDue(state,day)?'<button id="backup">Time for a backup · Open Settings '+icon('right')+'</button>':''}`
+    ${current && backupDue(state,day)?'<button id="backup">Time for a backup · Export now '+icon('right')+'</button>':''}`
   last = {day,values}
   bindDay(root,day, d=>ctx.go('Today',d))
-  root.querySelector('#add-food').onclick = () => ctx.go('Food',day,'meal')
+  root.querySelector('#add-food').onclick = () => quickFood(day, date => ctx.go('Today',date))
   root.querySelector('[data-training]').onclick = e => ctx.go('Workouts',day,e.currentTarget.dataset.training)
   root.querySelectorAll('[data-oz]').forEach(button => {
     button.onclick = () => addWater(ctx, Number(button.dataset.oz))
@@ -147,5 +157,9 @@ export function dashboard(root, ctx) {
   root.querySelector('#log-weight').onclick = () => editLog(ctx,'weights','Weigh in · '+formatDate(day),'Body weight (lb)','lb',weight,'min="0.1" step="any"')
   if (ctx.action === 'weigh') root.querySelector('#log-weight').click()
   const backup = root.querySelector('#backup')
-  if (backup) backup.onclick = () => ctx.go('Settings')
+  if (backup) backup.onclick = async () => {
+    await exportBackup()
+    ctx.refresh()
+    toast('Backup created')
+  }
 }

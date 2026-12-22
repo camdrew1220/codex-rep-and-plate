@@ -1,5 +1,5 @@
 const PREFIX = 'rep-plate-codex-shell-'
-const CACHE = PREFIX + '2'
+const CACHE = PREFIX + '3'
 const FILES = [
   './css/workouts.css', './js/workouts.js',
   './css/progress.css', './js/progress.js', './js/charts.js', './js/trends.js',
