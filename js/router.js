@@ -33,7 +33,9 @@ function checkDay() {
   if (now !== current && !document.querySelector('dialog').open && !page.querySelector('input:focus')) {
     const roll = ctx.day === current
     current = now
-    if (roll && ['Today','Food','Workouts'].includes(ctx.tab)) ctx.go(ctx.tab)
+    if (ctx.tab === 'Progress' || (roll && ['Today','Food','Workouts'].includes(ctx.tab))) {
+      ctx.go(ctx.tab)
+    }
   }
 }
 window.addEventListener('storageerror', () => {

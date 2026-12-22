@@ -22,3 +22,4 @@
 
 ## Release checks
 - After a three-day mobile walkthrough, keep the Add food sheet on Today so saving immediately shows the new rings. Offer Undo after a water tap and export directly from the overdue reminder. Label an unfinished workout from an earlier day with its actual date.
+- Reject duplicate record identities and templates with missing exercises before import. Food and workout editors depend on unique IDs, and a broken template could otherwise open an empty session.
